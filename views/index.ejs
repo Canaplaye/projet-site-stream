@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr" class="hydrated translated-ltr">
+<html>
+
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap" rel="stylesheet">
+    <!--<meta http-equiv="refresh" content="5">refresh la page toutes les 5 secondes pour effectuer des test-->
+    <title>Livestream Rp</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="images/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <meta charset="utf-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+<body>
+    <div class="container-home">
+        <nav class="nav-bar">
+            <img src="images/logo.png" alt="logo">
+            <a class="liste" href="index.html">📺LiveRP</a>
+            <a class="liste" href="pages/">Créateurs</a>
+            <a class="liste" href="pages/">Actualités</a>
+
+            <a class="liste-more" href="pages/">Soutient</a>
+        </nav>
+    </div>
+    <!-- BANNIÈRE AVEC CARROUSEL OVERLAY -->
+    <section class="banniere">
+        <h1 class="titrebanniere">Lives populaire</h1>
+        <img src="images/banniere1.png" alt="streamer">
+
+        <!-- Overlay centré -->
+        <div class="banner-overlay">
+            <div id="twitchCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="8000">
+                <div class="carousel-inner">
+
+                    <!-- Slide 1 -->
+                    <div class="carousel-item active">
+                        <div id="twitch-embed-1" class="twitch-frame"></div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="carousel-item">
+                        <div id="twitch-embed-2" class="twitch-frame"></div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="carousel-item">
+                        <div id="twitch-embed-3" class="twitch-frame"></div>
+                    </div>
+                </div>
+
+                <!-- Contrôles -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#twitchCarousel"
+                    data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#twitchCarousel"
+                    data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Script officiel Twitch -->
+    <script src="https://embed.twitch.tv/embed/v1.js"></script>
+    <script>
+        // ⚙️ Liste des chaînes à faire défiler
+        const channels = ["Canaplaye", "goldennstream", "squeezie"]; // modifie comme tu veux
+
+        // ⚠️ domaine exact (sinon Twitch bloque l’embed)
+        // - en local : ["localhost"] ou ["127.0.0.1"]
+        // - en ligne : ["tondomaine.fr"] (ou "tonpseudo.github.io", etc.)
+        const parentDomains = ["127.0.0.1"];
+
+        // Initialisation des lecteurs
+        channels.forEach((channel, i) => {
+            new Twitch.Embed(`twitch-embed-${i + 1}`, {
+                width: "100%",
+                height: "100%",
+                channel,
+                parent: parentDomains,
+                muted: true,
+                autoplay: true
+            });
+        });
+    </script>
+    <div>
+        <h1 id="titres1">En ce moment </h1>
+        <table class="newsletter">
+            <tr>
+                <td>
+                    <a href=""></a>
+                    <img class="tilt" src="images/banniere2.png" alt="">
+                </td>
+                <td>
+                    <a href=""></a>
+                    <img class="tilt" src="images/banniere2.png" alt="">
+                </td>
+                <td>
+                    <a href=""></a>
+                    <img class="tilt" src="images/banniere2.png" alt="">
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="boutonactu">
+        <a href="pages/" class="cliquables">Plus d'actualités</a>
+    </div>
+    <div class="banniere-rejoins">
+
+        <img src="images/banniere3.png" alt="">
+        <div class="coverbanniere">
+            <h1 class="titrebanniere2">Rejoins nous !</h1>
+            <h2 class="titrebanniere2">Participe aux stream et soutient tes créateurs préférés en direct !</p>
+                <a href="pages/" class="cliquables">Plus d'actualités</a>
+        </div>
+    </div>
+
+
+</body>
+
+</html>
